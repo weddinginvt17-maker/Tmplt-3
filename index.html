@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding Invitation | Demo</title>
+
+<style>
+
+/* =========================================================
+   LUXURY LETTER — TEMPLATE 3
+   Palette:
+   Ivory / Champagne / Dusty Rose / Burgundy / Charcoal
+========================================================= */
+
+:root{
+    --ivory:#f8f4ec;
+    --paper:#fffdf8;
+    --champagne:#c9a86a;
+    --champagne-light:#e5d2a6;
+    --rose:#b98c86;
+    --burgundy:#642f3b;
+    --burgundy-dark:#45202a;
+    --charcoal:#282425;
+    --muted:#807678;
+    --line:rgba(100,47,59,.20);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--ivory);
+    color:var(--charcoal);
+    font-family:Georgia,"Times New Roman",serif;
+    overflow-x:hidden;
+}
+
+button,
+a{
+    font-family:inherit;
+}
+
+
+/* =========================================================
+   OPENING — SEALED LETTER
+========================================================= */
+
+#opening{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:
+        radial-gradient(
+            circle at center,
+            #fffdf8 0%,
+            #f5eee2 65%,
+            #eee2d3 100%
+        );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    transition:
+        opacity 1.3s ease,
+        visibility 1.3s ease;
+}
+
+#opening.closed{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+
+/* subtle paper grain */
+
+#opening::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:.18;
+    background-image:
+        radial-gradient(#8f7770 .5px,transparent .5px);
+    background-size:8px 8px;
+}
+
+
+/* opening content */
+
+.opening-content{
+    width:min(90%,420px);
+    text-align:center;
+    position:relative;
+    z-index:3;
+}
+
+
+/* small top text */
+
+.opening-small{
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:30px;
+}
+
+
+/* envelope */
+
+.envelope{
+    width:min(82vw,340px);
+    height:225px;
+    margin:auto;
+    position:relative;
+    cursor:pointer;
+    perspective:1000px;
+    filter:
+        drop-shadow(
+            0 25px 30px rgba(60,35,35,.15)
+        );
+}
+
+
+/* envelope body */
+
+.envelope-body{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            135deg,
+            #ead8bf,
+            #f8ead5
+        );
+    border:1px solid #c8a978;
+    overflow:hidden;
+}
+
+
+/* diagonal envelope folds */
+
+.envelope-body::before,
+.envelope-body::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    width:72%;
+    height:1px;
+    background:#c4a36d;
+}
+
+.envelope-body::before{
+    left:-9%;
+    transform:rotate(29deg);
+    transform-origin:left;
+}
+
+.envelope-body::after{
+    right:-9%;
+    transform:rotate(-29deg);
+    transform-origin:right;
+}
+
+
+/* envelope flap */
+
+.envelope-flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:58%;
+    z-index:4;
+    background:
+        linear-gradient(
+            135deg,
+            #f4e3cc,
+            #ead5b9
+        );
+    clip-path:polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+    transform-origin:top center;
+    transition:
+        transform 1.2s cubic-bezier(.65,.05,.36,1);
+    border-top:1px solid #d1b47f;
+}
+
+.envelope.open .envelope-flap{
+    transform:
+        rotateX(180deg);
+}
+
+
+/* invitation card inside envelope */
+
+.inner-card{
+    position:absolute;
+    width:70%;
+    height:82%;
+    left:15%;
+    top:10%;
+    background:var(--paper);
+    border:1px solid var(--champagne);
+    z-index:2;
+    transition:
+        transform 1.5s cubic-bezier(.22,1,.36,1);
+    box-shadow:
+        0 8px 20px rgba(50,30,30,.12);
+}
+
+.envelope.open .inner-card{
+    transform:
+        translateY(-105px);
+}
+
+
+/* card ornament */
+
+.inner-card::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px solid rgba(201,168,106,.55);
+}
+
+.inner-card-content{
+    position:absolute;
+    inset:25px 10px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.inner-card-content span{
+    font-family:Arial,sans-serif;
+    font-size:7px;
+    letter-spacing:2px;
+    color:var(--muted);
+}
+
+.inner-card-content strong{
+    margin-top:12px;
+    font-size:20px;
+    font-weight:normal;
+    color:var(--burgundy);
+}
+
+
+/* wax seal */
+
+.wax-seal{
+    position:absolute;
+    z-index:8;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    left:50%;
+    bottom:28px;
+    transform:translateX(-50%);
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #8c4753,
+            #642f3b 70%
+        );
+    border:3px solid #7d3c48;
+    box-shadow:
+        0 5px 12px rgba(50,20,25,.25);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#e5c98d;
+    font-size:22px;
+    transition:
+        opacity .5s ease,
+        transform .8s ease;
+}
+
+.envelope.open .wax-seal{
+    opacity:0;
+    transform:
+        translateX(-50%)
+        scale(.7);
+}
+
+
+/* opening title */
+
+.opening-title{
+    margin-top:38px;
+    color:var(--burgundy);
+    font-size:24px;
+    letter-spacing:.5px;
+}
+
+.opening-subtitle{
+    margin-top:12px;
+    color:var(--muted);
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.open-button{
+    margin-top:25px;
+    padding:13px 28px;
+    background:transparent;
+    border:1px solid var(--champagne);
+    color:var(--burgundy);
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:3px;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.open-button:hover{
+    background:var(--burgundy);
+    color:white;
+}
+
+
+/* =========================================================
+   MUSIC
+========================================================= */
+
+#musicButton{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    z-index:5000;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:var(--paper);
+    color:var(--burgundy);
+    border:1px solid var(--champagne);
+    cursor:pointer;
+    display:none;
+}
+
+
+/* =========================================================
+   COMMON
+========================================================= */
+
+section{
+    position:relative;
+}
+
+.container{
+    width:min(1100px,90%);
+    margin:auto;
+}
+
+.eyebrow{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--rose);
+}
+
+.section-title{
+    margin-top:16px;
+    color:var(--burgundy);
+    font-size:
+        clamp(42px,8vw,80px);
+    font-weight:normal;
+    line-height:.95;
+}
+
+.gold-line{
+    width:90px;
+    height:1px;
+    background:var(--champagne);
+    margin:25px auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:80px 20px;
+    background:var(--paper);
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:22px;
+    border:1px solid var(--line);
+    pointer-events:none;
+}
+
+.hero-inner{
+    max-width:850px;
+}
+
+.hero-top{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:5px;
+    color:var(--muted);
+    text-transform:uppercase;
+}
+
+.hero-names{
+    margin:50px 0 35px;
+    color:var(--burgundy);
+    font-size:
+        clamp(55px,11vw,120px);
+    line-height:.82;
+    font-weight:normal;
+}
+
+.hero-names .and{
+    display:block;
+    color:var(--champagne);
+    font-size:.25em;
+    line-height:2.8;
+    font-style:italic;
+}
+
+.hero-date{
+    font-family:Arial,sans-serif;
+    font-size:9px;
+    letter-spacing:5px;
+    color:var(--muted);
+}
+
+.hero-place{
+    margin-top:15px;
+    color:var(--rose);
+    font-size:18px;
+}
+
+
+/* =========================================================
+   INVITATION LETTER
+========================================================= */
+
+.letter-section{
+    padding:130px 20px;
+    background:
+        linear-gradient(
+            135deg,
+            #eee1d5,
+            #f8f4ec
+        );
+}
+
+.letter{
+    width:min(760px,100%);
+    margin:auto;
+    background:var(--paper);
+    padding:
+        clamp(45px,8vw,85px);
+    text-align:center;
+    border:1px solid var(--champagne-light);
+    box-shadow:
+        0 35px 70px rgba(70,40,40,.10);
+    position:relative;
+}
+
+.letter::before{
+    content:"";
+    position:absolute;
+    inset:15px;
+    border:1px solid rgba(201,168,106,.35);
+}
+
+.letter-content{
+    position:relative;
+    z-index:2;
+}
+
+.letter-mark{
+    font-size:25px;
+    color:var(--champagne);
+}
+
+.letter h2{
+    margin-top:20px;
+    font-size:
+        clamp(34px,6vw,58px);
+    font-weight:normal;
+    color:var(--burgundy);
+}
+
+.letter p{
+    margin:28px auto 0;
+    max-width:570px;
+    font-size:18px;
+    line-height:2;
+    color:#62585a;
+}
+
+
+/* =========================================================
+   BRIDE / GROOM EDITORIAL
+========================================================= */
+
+.couple-section{
+    padding:140px 20px;
+    background:var(--ivory);
+}
+
+.couple-heading{
+    text-align:center;
+    margin-bottom:80px;
+}
+
+.editorial-grid{
+    width:min(950px,100%);
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:start;
+}
+
+.person-card{
+    position:relative;
+}
+
+.person-card:nth-child(2){
+    margin-top:100px;
+}
+
+
+/* photo */
+
+.editorial-photo{
+    position:relative;
+    height:620px;
+    overflow:hidden;
+    background:#ddd2c8;
+}
+
+.editorial-photo::after{
+    content:"";
+    position:absolute;
+    inset:15px;
+    border:1px solid rgba(255,255,255,.6);
+    pointer-events:none;
+}
+
+.editorial-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:
+        transform 1s ease;
+}
+
+.person-card:hover .editorial-photo img{
+    transform:scale(1.04);
+}
+
+
+/* photo number */
+
+.photo-number{
+    position:absolute;
+    z-index:4;
+    top:20px;
+    left:20px;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:rgba(255,253,248,.92);
+    border:1px solid var(--champagne);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--burgundy);
+    font-size:14px;
+}
+
+
+/* person info */
+
+.person-info{
+    padding:25px 10px;
+}
+
+.person-role{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--rose);
+}
+
+.person-name{
+    margin-top:10px;
+    color:var(--burgundy);
+    font-size:
+        clamp(30px,4vw,46px);
+    font-weight:normal;
+}
+
+.person-line{
+    margin-top:15px;
+    width:45px;
+    height:1px;
+    background:var(--champagne);
+}
+
+
+/* =========================================================
+   SAVE THE DATE
+========================================================= */
+
+.save-section{
+    padding:140px 20px;
+    background:var(--burgundy);
+    color:var(--paper);
+    text-align:center;
+    overflow:hidden;
+}
+
+.save-section::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border:1px solid rgba(229,210,166,.15);
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+.save-section::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    border:1px solid rgba(229,210,166,.12);
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+.save-content{
+    position:relative;
+    z-index:2;
+}
+
+.save-section .eyebrow{
+    color:var(--champagne-light);
+}
+
+.save-date-big{
+    margin:35px 0;
+    font-size:
+        clamp(65px,14vw,145px);
+    font-weight:normal;
+    letter-spacing:-5px;
+    color:var(--paper);
+}
+
+.save-names{
+    font-size:25px;
+}
+
+.save-caption{
+    margin-top:20px;
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:4px;
+    color:#dfcbc0;
+}
+
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+.events-section{
+    padding:140px 20px;
+    background:var(--paper);
+}
+
+.events-heading{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.events{
+    width:min(800px,100%);
+    margin:auto;
+}
+
+.event{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:35px;
+    padding:45px 0;
+    border-top:1px solid var(--line);
+}
+
+.event:last-child{
+    border-bottom:1px solid var(--line);
+}
+
+.event-date{
+    color:var(--champagne);
+    font-size:45px;
+    line-height:1;
+}
+
+.event-date small{
+    display:block;
+    margin-top:8px;
+    font-family:Arial,sans-serif;
+    font-size:7px;
+    letter-spacing:2px;
+    color:var(--muted);
+}
+
+.event-type{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:3px;
+    color:var(--rose);
+    text-transform:uppercase;
+}
+
+.event h3{
+    margin-top:8px;
+    color:var(--burgundy);
+    font-size:40px;
+    font-weight:normal;
+}
+
+.event p{
+    margin-top:12px;
+    color:#706567;
+    font-family:Arial,sans-serif;
+    font-size:12px;
+    line-height:1.9;
+}
+
+
+/* =========================================================
+   VENUE
+========================================================= */
+
+.venue-section{
+    padding:130px 20px;
+    background:#eee3d7;
+    text-align:center;
+}
+
+.venue-card{
+    width:min(750px,100%);
+    margin:auto;
+    padding:70px 30px;
+    background:var(--paper);
+    border:1px solid var(--champagne-light);
+}
+
+.venue-name{
+    margin:20px 0;
+    color:var(--burgundy);
+    font-size:
+        clamp(42px,8vw,75px);
+    font-weight:normal;
+}
+
+.venue-details{
+    font-family:Arial,sans-serif;
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:1px;
+    line-height:2;
+}
+
+.button-row{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.button{
+    display:inline-block;
+    padding:14px 25px;
+    text-decoration:none;
+    border:1px solid var(--champagne);
+    color:var(--burgundy);
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.button:hover{
+    background:var(--burgundy);
+    color:white;
+}
+
+.button.filled{
+    background:var(--burgundy);
+    color:white;
+}
+
+
+/* =========================================================
+   RSVP
+========================================================= */
+
+.rsvp-section{
+    padding:130px 20px;
+    text-align:center;
+    background:var(--ivory);
+}
+
+.rsvp-section p{
+    max-width:570px;
+    margin:30px auto 0;
+    font-size:18px;
+    line-height:2;
+    color:#665b5e;
+}
+
+.phone{
+    display:inline-block;
+    margin-top:25px;
+    color:var(--burgundy);
+    font-family:Arial,sans-serif;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.final-section{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:70px 20px;
+    background:
+        linear-gradient(
+            135deg,
+            var(--burgundy-dark),
+            var(--burgundy)
+        );
+    color:var(--paper);
+}
+
+.final-inner{
+    width:min(800px,100%);
+}
+
+.final-small{
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:5px;
+    color:var(--champagne-light);
+}
+
+.final-names{
+    margin:40px 0;
+    font-size:
+        clamp(50px,10vw,100px);
+    line-height:.85;
+    font-weight:normal;
+}
+
+.final-names .and{
+    display:block;
+    font-size:.27em;
+    color:var(--champagne-light);
+    line-height:2.7;
+    font-style:italic;
+}
+
+.final-message{
+    font-size:17px;
+    line-height:2;
+    color:#eaded9;
+}
+
+.final-date{
+    margin-top:35px;
+    font-family:Arial,sans-serif;
+    font-size:8px;
+    letter-spacing:4px;
+    color:var(--champagne-light);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:700px){
+
+    .hero::before{
+        inset:12px;
+    }
+
+    .editorial-grid{
+        grid-template-columns:1fr;
+        gap:60px;
+    }
+
+    .person-card:nth-child(2){
+        margin-top:0;
+    }
+
+    .editorial-photo{
+        height:540px;
+    }
+
+    .event{
+        grid-template-columns:65px 1fr;
+        gap:20px;
+    }
+
+    .event-date{
+        font-size:34px;
+    }
+
+    .event h3{
+        font-size:32px;
+    }
+
+    .letter{
+        padding:55px 30px;
+    }
+
+    .letter::before{
+        inset:9px;
+    }
+
+    .envelope{
+        width:290px;
+        height:195px;
+    }
+
+    .inner-card{
+        width:72%;
+        left:14%;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     OPENING
+========================================================= -->
+
+<div id="opening">
+
+    <div class="opening-content">
+
+        <div class="opening-small">
+            A Wedding Invitation
+        </div>
+
+
+        <div
+            class="envelope"
+            id="envelope"
+            onclick="openLetter()"
+        >
+
+            <div class="inner-card">
+
+                <div class="inner-card-content">
+
+                    <span>
+                        YOU ARE CORDIALLY INVITED
+                    </span>
+
+                    <strong>
+                        A Beautiful Beginning
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="envelope-body"></div>
+
+
+            <div class="envelope-flap"></div>
+
+
+            <div class="wax-seal">
+                ✦
+            </div>
+
+        </div>
+
+
+        <div class="opening-title">
+            A letter of love,
+            <br>
+            sealed with a promise.
+        </div>
+
+
+        <div class="opening-subtitle">
+            Tap the envelope to open
+        </div>
+
+
+        <button
+            class="open-button"
+            onclick="openLetter()"
+        >
+            OPEN INVITATION
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     MUSIC
+========================================================= -->
+
+<audio
+    id="music"
+    loop
+>
+    <source
+        src="assets/wedding-music.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+
+
+<button
+    id="musicButton"
+    onclick="toggleMusic()"
+>
+    ♫
+</button>
+
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div class="hero-top">
+            With the blessings of our families
+        </div>
+
+
+        <!-- BRIDE FIRST -->
+
+        <div class="hero-names">
+
+            Fathima Zahra
+
+            <span class="and">
+                &
+            </span>
+
+            Rayyan Kareem
+
+        </div>
+
+
+        <div class="gold-line"></div>
+
+
+        <div class="hero-date">
+            20 · 12 · 2026
+        </div>
+
+
+        <div class="hero-place">
+            Kerala · India
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     INVITATION LETTER
+========================================================= -->
+
+<section class="letter-section">
+
+    <div class="letter">
+
+        <div class="letter-content">
+
+            <div class="letter-mark">
+                ✦
+            </div>
+
+
+            <div class="eyebrow">
+                In the name of Allah
+            </div>
+
+
+            <h2>
+                A New Chapter
+            </h2>
+
+
+            <div class="gold-line"></div>
+
+
+            <p>
+                With hearts full of gratitude
+                and happiness, we invite you
+                to celebrate the beginning of
+                a beautiful new chapter in
+                our lives.
+            </p>
+
+
+            <p>
+                Your presence, blessings and
+                prayers would make our special
+                day even more meaningful.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     BRIDE & GROOM
+========================================================= -->
+
+<section class="couple-section">
+
+    <div class="couple-heading">
+
+        <div class="eyebrow">
+            The Couple
+        </div>
+
+        <h2 class="section-title">
+            Two Stories,
+            <br>
+            One Beginning
+        </h2>
+
+    </div>
+
+
+    <div class="editorial-grid">
+
+
+        <!-- BRIDE -->
+
+        <div class="person-card">
+
+            <div class="editorial-photo">
+
+                <div class="photo-number">
+                    I
+                </div>
+
+                <img
+                    src="assets/bride.png"
+                    alt="Bride"
+                >
+
+            </div>
+
+
+            <div class="person-info">
+
+                <div class="person-role">
+                    The Bride
+                </div>
+
+                <div class="person-name">
+                    Fathima Zahra
+                </div>
+
+                <div class="person-line"></div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- GROOM -->
+
+        <div class="person-card">
+
+            <div class="editorial-photo">
+
+                <div class="photo-number">
+                    II
+                </div>
+
+                <img
+                    src="assets/groom.png"
+                    alt="Groom"
+                >
+
+            </div>
+
+
+            <div class="person-info">
+
+                <div class="person-role">
+                    The Groom
+                </div>
+
+                <div class="person-name">
+                    Rayyan Kareem
+                </div>
+
+                <div class="person-line"></div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SAVE THE DATE
+========================================================= -->
+
+<section class="save-section">
+
+    <div class="save-content">
+
+        <div class="eyebrow">
+            Save The Date
+        </div>
+
+
+        <div class="save-date-big">
+            20.12.26
+        </div>
+
+
+        <div class="save-names">
+            Fathima Zahra &amp; Rayyan Kareem
+        </div>
+
+
+        <div class="save-caption">
+            A DAY TO REMEMBER · A MOMENT TO CHERISH
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     EVENTS
+========================================================= -->
+
+<section class="events-section">
+
+    <div class="events-heading">
+
+        <div class="eyebrow">
+            The Celebration
+        </div>
+
+        <h2 class="section-title">
+            Wedding Events
+        </h2>
+
+    </div>
+
+
+    <div class="events">
+
+
+        <!-- NIKAH -->
+
+        <div class="event">
+
+            <div class="event-date">
+
+                20
+
+                <small>
+                    DEC
+                </small>
+
+            </div>
+
+
+            <div>
+
+                <div class="event-type">
+                    The Nikah
+                </div>
+
+                <h3>
+                    Nikah Ceremony
+                </h3>
+
+                <p>
+                    After Asr Prayer
+                    <br>
+                    Kulangara Juma Masjid
+                    <br>
+                    Kerala, India
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RECEPTION -->
+
+        <div class="event">
+
+            <div class="event-date">
+
+                21
+
+                <small>
+                    DEC
+                </small>
+
+            </div>
+
+
+            <div>
+
+                <div class="event-type">
+                    The Reception
+                </div>
+
+                <h3>
+                    Wedding Reception
+                </h3>
+
+                <p>
+                    7:00 PM onwards
+                    <br>
+                    Grand Malabar Hall
+                    <br>
+                    Kerala, India
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     VENUE
+========================================================= -->
+
+<section class="venue-section">
+
+    <div class="venue-card">
+
+        <div class="eyebrow">
+            Reception Venue
+        </div>
+
+
+        <div class="venue-name">
+            Grand Malabar Hall
+        </div>
+
+
+        <div class="venue-details">
+
+            Kerala · India
+
+            <br>
+
+            21 December 2026 · 7:00 PM
+
+        </div>
+
+
+        <div class="button-row">
+
+            <a
+                class="button"
+                href="https://www.google.com/maps"
+                target="_blank"
+            >
+                VIEW LOCATION
+            </a>
+
+
+            <a
+                class="button filled"
+                href="https://wa.me/919876543210"
+                target="_blank"
+            >
+                RSVP
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     RSVP
+========================================================= -->
+
+<section class="rsvp-section">
+
+    <div class="eyebrow">
+        We Would Love To Celebrate With You
+    </div>
+
+
+    <h2 class="section-title">
+        Join Us
+    </h2>
+
+
+    <div class="gold-line"></div>
+
+
+    <p>
+        Your presence and prayers are
+        the greatest gifts we could ask for.
+        Please join us as we celebrate
+        this beautiful beginning together.
+    </p>
+
+
+    <a
+        class="phone"
+        href="tel:+919876543210"
+    >
+        +91 98765 43210
+    </a>
+
+
+    <div class="button-row">
+
+        <a
+            class="button filled"
+            href="https://wa.me/919876543210"
+            target="_blank"
+        >
+            CONFIRM ATTENDANCE
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FINAL
+========================================================= -->
+
+<section class="final-section">
+
+    <div class="final-inner">
+
+        <div class="final-small">
+            AND SO THE JOURNEY BEGINS
+        </div>
+
+
+        <div class="final-names">
+
+            Fathima Zahra
+
+            <span class="and">
+                &
+            </span>
+
+            Rayyan Kareem
+
+        </div>
+
+
+        <div class="final-message">
+
+            May this new chapter be filled
+            with love, happiness, faith
+            and countless beautiful memories.
+
+        </div>
+
+
+        <div class="final-date">
+            20 · 21 DECEMBER · 2026
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+/* =========================================================
+   OPEN LETTER
+========================================================= */
+
+function openLetter(){
+
+    const envelope =
+        document.getElementById("envelope");
+
+    const opening =
+        document.getElementById("opening");
+
+    const music =
+        document.getElementById("music");
+
+    envelope.classList.add("open");
+
+
+    /*
+       Give the envelope animation time
+       to play before removing opening screen.
+    */
+
+    setTimeout(function(){
+
+        opening.classList.add("closed");
+
+        document
+            .getElementById("musicButton")
+            .style.display = "block";
+
+
+        music.play().catch(function(){
+
+            /*
+              Some mobile browsers prevent
+              automatic audio playback.
+            */
+
+        });
+
+    },1700);
+
+}
+
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+function toggleMusic(){
+
+    const music =
+        document.getElementById("music");
+
+    if(music.paused){
+
+        music.play();
+
+    }else{
+
+        music.pause();
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>
